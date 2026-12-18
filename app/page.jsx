@@ -759,67 +759,6 @@ export default function HomePage() {
 
       <Leadership />
 
-      {/* START TEAM */}
-      <section className="team_member section-padding">
-        <div className="container">
-          <div className="section-title text-center">
-            <h4>Certified Faculty</h4>
-            <h1>Meet Our Expert Faculty &amp; Mentors</h1>
-            <p>Dedicated instructors bringing real industry experience and academic passion to every classroom.</p>
-          </div>
-          <div className="row text-center">
-            <div className="col-lg-4 col-sm-6 col-xs-12">
-              <div className="our-team">
-                <div className="team_img">
-                  <img src="/assets/images/team/2.jpg" alt="Sir Arsalan" />
-                </div>
-                <div className="team-content">
-                  <h3 className="title">Sir Arsalan</h3>
-                  <span className="post">English &amp; IELTS Specialist</span>
-                  <div className="sth_det2">
-                    <span className="ti-file"> <u>8 Courses</u></span>
-                    <span className="ti-user"> <u>1,800+ Students</u></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-sm-6 col-xs-12">
-              <div className="our-team">
-                <div className="team-content">
-                  <h3 className="title">Sir Ibrahim</h3>
-                  <span className="post">IT &amp; Technical Instructor</span>
-                  <div className="sth_det2">
-                    <span className="ti-file"> <u>10 Courses</u></span>
-                    <span className="ti-user"> <u>1,950+ Students</u></span>
-                  </div>
-                </div>
-                <div className="team_img">
-                  <img src="/assets/images/team/3.jpg" alt="Sir Ibrahim" />
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-sm-6 col-xs-12">
-              <div className="our-team">
-                <div className="team_img">
-                  <img src="/assets/images/team/4.jpg" alt="Sir Farhan" />
-                </div>
-                <div className="team-content">
-                  <h3 className="title">Sir Farhan</h3>
-                  <span className="post">Hardware &amp; Networks</span>
-                  <div className="sth_det2">
-                    <span className="ti-file"> <u>7 Courses</u></span>
-                    <span className="ti-user"> <u>1,200+ Students</u></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* END TEAM */}
-
       {/* START TESTIMONIALS */}
       <section className="testi_home_area section-padding">
         <div className="container">
@@ -898,54 +837,6 @@ export default function HomePage() {
         </div>
       </section>
       {/* END TESTIMONIALS */}
-
-      {/* START INSTRUCTOR+FREE COURSE */}
-      <section className="insfreecourse section-padding">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-6 col-sm-12 col-xs-12">
-              <div className="single_ins">
-                <div className="single_ins_content">
-                  <h4>Join Our Faculty</h4>
-                  <h1>Become a Certified Instructor</h1>
-                  <p>Share your industry experience, inspire passionate students, and grow as a recognized academic educator.</p>
-                  <Link href="/careers" className="cta">
-                    <span>Apply to Teach</span>
-                    <svg width="13px" height="10px" viewBox="0 0 13 10">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </Link>
-                </div>
-                <div className="single_ins_img">
-                  <img src="/assets/images/all-img/become-ins.png" className="img-fluid" alt="Become an Instructor" />
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-6 col-sm-12 col-xs-12">
-              <div className="single_ins">
-                <div className="single_ins_content">
-                  <h4>Student Counseling</h4>
-                  <h1>Get Free Academic Guidance</h1>
-                  <p>Speak to our educational counselors for program selection, career pathways, and installment options.</p>
-                  <Link href="/contact" className="cta">
-                    <span>Contact Counselor</span>
-                    <svg width="13px" height="10px" viewBox="0 0 13 10">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </Link>
-                </div>
-                <div className="single_ins_img">
-                  <img src="/assets/images/all-img/free-course.png" className="img-fluid" alt="Free Guidance" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* END INSTRUCTOR+FREE COURSE */}
 
       </main>
 
