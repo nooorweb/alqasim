@@ -52,7 +52,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: affiliations-scroll 32s linear infinite;
+  animation: affiliations-scroll 14.4s ease-in-out infinite;
 }
 
 .viewport:hover .track,
@@ -88,7 +88,14 @@
 }
 
 @keyframes affiliations-scroll {
-  to { transform: translateX(-50%); }
+  /* Six slots: hold each for 2s, then slide to the next over 0.4s. */
+  0%, 13.888889% { transform: translateX(0); }
+  16.666667%, 30.555556% { transform: translateX(calc(-100% / 12)); }
+  33.333333%, 47.222222% { transform: translateX(calc(-100% / 6)); }
+  50%, 63.888889% { transform: translateX(-25%); }
+  66.666667%, 80.555556% { transform: translateX(calc(-100% / 3)); }
+  83.333333%, 97.222222% { transform: translateX(calc(-500% / 12)); }
+  100% { transform: translateX(-50%); }
 }
 
 @media (max-width: 575px) {
