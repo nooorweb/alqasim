@@ -183,8 +183,7 @@ export default function AboutPage() {
                   title="Career Empowerment"
                   icon="fa-solid fa-briefcase"
                   description="Dedicated alumni mentorship, interview preparation sessions, and internship linkages in Pakistan and the Gulf region."
-                  linkText="Explore Careers"
-                  href="/careers"
+                  href={null}
                 />
               </div>
             </div>

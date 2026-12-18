@@ -50,7 +50,6 @@ export default function Footer() {
                 <li><Link href="/registration">Registration</Link></li>
                 <li><Link href="/courses">All Courses</Link></li>
                 <li><Link href="/departments">Departments</Link></li>
-                <li><Link href="/careers">Careers</Link></li>
                 <li><Link href="/gallery">Gallery</Link></li>
                 <li><Link href="/verify">Verify Certificate</Link></li>
                 <li><Link href="/contact">Contact Us</Link></li>

@@ -491,10 +491,9 @@ export default function HomePage() {
               <div className="single_feature_one">
                 <div className="sf_top">
                   <i className="fa-solid fa-briefcase"></i>
-                  <h2><Link href="/careers">Career Placement <br />Support</Link></h2>
+                  <h2>Career Placement <br />Support</h2>
                 </div>
                 <p>Resume workshops, mock interviews, freelancing masterclasses, and corporate referral networks.</p>
-                <Link href="/careers">Read More <i className="fa-solid fa-arrow-right"></i></Link>
               </div>
             </div>
             <div className="col-lg-4 col-sm-6 col-xs-12">

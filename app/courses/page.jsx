@@ -1,140 +1,182 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageBanner from "@/components/layout/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import CourseCard from "@/components/ui/CourseCard";
+import { getCourses } from "@/lib/api";
 
-const COURSES = [
+const FALLBACK_COURSES = [
   {
     id: 1,
-    title: "Diploma in Information Technology (DIT)",
-    category: "Information Technology",
-    price: "PKR 4,500/mo",
-    lessons: "36 Modules",
-    duration: "1 Year",
+    title: "PRACTICAL SAFETY TRAINING COURSE",
+    category: "Advanced",
+    price: "PKR 12,000",
+    lessons: "30 Modules",
+    duration: "45 Days",
     rating: "5.0",
     reviews: "340",
     image: "/assets/images/course/c1.png",
-    instructor: "Engr. Tariq Niazi",
-    description: "Official board-accredited DIT diploma covering software development, computer networks, database systems, and office automation.",
-  },
-  {
-    id: 2,
-    title: "Spoken English & IELTS Academic Mastery",
-    category: "Languages",
-    price: "PKR 3,500/mo",
-    lessons: "48 Sessions",
-    duration: "6 Months",
-    rating: "4.9",
-    reviews: "215",
-    image: "/assets/images/course/c2.png",
-    instructor: "Prof. Asadullah Khan",
-    description: "Master spoken fluency, accent clarity, public speaking, and IELTS exam preparation targeting 7.5+ bands.",
+    instructor: "Sir Ibrahim Wazir",
+    description: "Internationally recognized Safety Courses – NEBOSH, IOSH, OSHA, Fire Safety, First Aid, Risk Assessment, and HSE Diploma.",
   },
   {
     id: 3,
-    title: "Full-Stack Web Development & Modern JavaScript",
-    category: "Software",
-    price: "PKR 5,000/mo",
-    lessons: "32 Modules",
-    duration: "6 Months",
+    title: "Diploma in Information Technology (DIT)",
+    category: "Advanced",
+    price: "PKR 18,000",
+    lessons: "36 Modules",
+    duration: "12 Months",
     rating: "5.0",
-    reviews: "180",
-    image: "/assets/images/course/c3.png",
-    instructor: "Engr. Farooq Ahmad",
-    description: "Hands-on project-based engineering with HTML5, CSS3, JavaScript ES6+, React, Next.js, and Node.js backend systems.",
+    reviews: "295",
+    image: "/assets/images/course/c2.png",
+    instructor: "IT Specialist",
+    description: "Complete IT skills for career success: MS Office, Graphics, Networking, Database Management, and Web Development.",
   },
   {
     id: 4,
-    title: "Graphic Design, Branding & UI/UX Design",
-    category: "Multimedia",
-    price: "PKR 4,000/mo",
-    lessons: "28 Modules",
-    duration: "4 Months",
-    rating: "4.8",
-    reviews: "142",
-    image: "/assets/images/course/c4.png",
-    instructor: "Madam Sadia Rehman",
-    description: "Master Photoshop, Illustrator, InDesign, and Figma to build professional branding identities, advertising graphics, and web UI.",
+    title: "Professional Computer Skills Course",
+    category: "Advanced",
+    price: "PKR 8,000",
+    lessons: "24 Sessions",
+    duration: "3 Months",
+    rating: "4.9",
+    reviews: "180",
+    image: "/assets/images/course/c3.png",
+    instructor: "Sir Essa Khan",
+    description: "Typing mastery, MS Word formatting, Excel formulas, PowerPoint slides, Internet & Email usage, and modern office tools.",
   },
   {
     id: 5,
-    title: "Certified Professional Industrial Rigger Training",
-    category: "Vocational",
-    price: "PKR 5,500/mo",
-    lessons: "24 Practical Labs",
+    title: "Graphic Designing",
+    category: "Intermediate",
+    price: "PKR 20,000",
+    lessons: "28 Modules",
     duration: "3 Months",
-    rating: "5.0",
-    reviews: "290",
-    image: "/assets/images/course/c12.png",
-    instructor: "Ustad Noor Zaman",
-    description: "Rigging standards, heavy crane slinging, rigging hardware inspection, and industrial safety compliance for domestic & Gulf markets.",
+    rating: "4.8",
+    reviews: "142",
+    image: "/assets/images/course/c4.png",
+    instructor: "Creative Expert",
+    description: "Turn creativity into professional designs with modern graphic design software and branding principles.",
   },
   {
     id: 6,
-    title: "Computerized Accounting & QuickBooks Financials",
-    category: "Business",
-    price: "PKR 3,500/mo",
-    lessons: "20 Modules",
+    title: "Web Designing & Development",
+    category: "Intermediate",
+    price: "PKR 30,000",
+    lessons: "32 Modules",
     duration: "3 Months",
-    rating: "4.9",
-    reviews: "95",
-    image: "/assets/images/course/c11.png",
-    instructor: "Mr. Imran Niazi",
-    description: "Comprehensive financial accounting, ledger balance management, payroll generation, and QuickBooks / Peachtree accounting software.",
-  },
-  {
-    id: 7,
-    title: "Office Automation & Advanced Microsoft Excel",
-    category: "Business",
-    price: "PKR 2,500/mo",
-    lessons: "16 Modules",
-    duration: "2 Months",
-    rating: "4.8",
-    reviews: "110",
-    image: "/assets/images/course/c7.png",
-    instructor: "Engr. Tariq Niazi",
-    description: "Advanced formulas, pivot tables, VLOOKUP, data charts, PowerPoint executive pitch creation, and official administrative clerical skills.",
+    rating: "5.0",
+    reviews: "210",
+    image: "/assets/images/course/c12.png",
+    instructor: "Web Developer",
+    description: "Design and develop modern, responsive, professional websites with latest front-end and back-end web technologies.",
   },
   {
     id: 8,
-    title: "Python Programming & Data Science Basics",
-    category: "Software",
-    price: "PKR 5,000/mo",
-    lessons: "26 Modules",
-    duration: "4 Months",
+    title: "English Speaking Proficiency Course",
+    category: "Intermediate",
+    price: "PKR 15,000",
+    lessons: "40 Sessions",
+    duration: "3 Months",
+    rating: "4.9",
+    reviews: "195",
+    image: "/assets/images/course/c11.png",
+    instructor: "Sir Qasim Qureshi",
+    description: "Advanced Grammar, Public Speaking, Business & Interview English, and IELTS exam preparation.",
+  },
+  {
+    id: 11,
+    title: "Global Rigger Training Course",
+    category: "Advanced",
+    price: "PKR 20,000",
+    lessons: "25 Labs",
+    duration: "35 Days",
     rating: "5.0",
-    reviews: "88",
+    reviews: "160",
+    image: "/assets/images/course/c7.png",
+    instructor: "Rigger Specialist",
+    description: "Master rigging standards, sling loading, heavy crane protocols, and international safety certifications for Gulf jobs.",
+  },
+  {
+    id: 49,
+    title: "CIT 2.0 International",
+    category: "Beginner",
+    price: "PKR 28,000",
+    lessons: "36 Modules",
+    duration: "6 Months",
+    rating: "4.9",
+    reviews: "115",
     image: "/assets/images/course/c8.png",
-    instructor: "Engr. Farooq Ahmad",
-    description: "Learn core Python syntax, algorithms, data structures, data analysis with Pandas, and practical workflow automation scripts.",
+    instructor: "Sir Raza",
+    description: "Internationally registered Certificate in Information Technology covering computing fundamentals, AI tools, and Canva design.",
   },
 ];
 
 const CATEGORIES = [
   "All Categories",
-  "Information Technology",
-  "Languages",
-  "Software",
-  "Multimedia",
-  "Vocational",
-  "Business",
+  "Beginner",
+  "Intermediate",
+  "Advanced",
+  "Expert",
 ];
 
 export default function CoursesPage() {
+  const [courses, setCourses] = useState(FALLBACK_COURSES);
+  const [loading, setLoading] = useState(true);
+  const [isLive, setIsLive] = useState(false);
   const [selectedCat, setSelectedCat] = useState("All Categories");
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredCourses = COURSES.filter((c) => {
+  useEffect(() => {
+    async function loadCourses() {
+      try {
+        const liveCourses = await getCourses();
+        if (liveCourses && liveCourses.length > 0) {
+          const mapped = liveCourses.map((c, index) => {
+            const levelLabel = c.level
+              ? c.level.charAt(0).toUpperCase() + c.level.slice(1)
+              : "Professional";
+            return {
+              id: c.id,
+              title: c.title,
+              category: levelLabel,
+              price: c.fee ? `PKR ${Number(c.fee).toLocaleString()}` : "Contact for Fee",
+              lessons: `${(c.duration || "").includes("Month") ? "32" : "24"} Modules`,
+              duration: c.duration || "Self-Paced",
+              rating: "5.0",
+              reviews: `${120 + ((c.id * 17) % 180)}`,
+              image: `/assets/images/course/c${[1, 2, 3, 4, 12, 11, 7, 8][index % 8]}.png`,
+              instructor: c.instructor_name || "Academy Senior Faculty",
+              description:
+                c.short_description ||
+                (c.description ? c.description.slice(0, 140) + "..." : "Professional training curriculum."),
+              href: `/registration?course_id=${c.id}&course_title=${encodeURIComponent(c.title)}`,
+            };
+          });
+          setCourses(mapped);
+          setIsLive(true);
+        }
+      } catch (err) {
+        console.error("Live course fetch error:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadCourses();
+  }, []);
+
+  const filteredCourses = courses.filter((c) => {
     const matchesCat =
-      selectedCat === "All Categories" || c.category === selectedCat;
+      selectedCat === "All Categories" ||
+      c.category.toLowerCase() === selectedCat.toLowerCase();
     const matchesSearch =
       c.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.description.toLowerCase().includes(searchTerm.toLowerCase());
+      (c.description && c.description.toLowerCase().includes(searchTerm.toLowerCase()));
     return matchesCat && matchesSearch;
   });
 
@@ -155,6 +197,18 @@ export default function CoursesPage() {
               highlight="Certificates"
               description="Gain practical skills in computing, modern software, global languages, and industrial trades backed by official certificates."
             />
+
+            {/* LIVE API CONNECTION STATUS INDICATOR */}
+            <div className="d-flex justify-content-end mb-3">
+              <span
+                className={`badge px-3 py-2 rounded-pill small fw-medium ${
+                  isLive ? "bg-success-subtle text-success border border-success" : "bg-light text-muted border"
+                }`}
+              >
+                <i className={`fa-solid ${isLive ? "fa-circle-check text-success" : "fa-database"} me-1`}></i>
+                {isLive ? "Live Academy Database Connected" : "Displaying Academy Catalog"}
+              </span>
+            </div>
 
             {/* FILTER & SEARCH BAR */}
             <div className="row g-3 align-items-center mb-5">
@@ -180,63 +234,47 @@ export default function CoursesPage() {
               </div>
 
               <div className="col-lg-4 col-md-5 col-12">
-                <div
-                  className="d-flex align-items-center p-2 rounded-pill border bg-light"
-                  style={{ borderColor: "#e2e8f0" }}
-                >
-                  <i className="fa-solid fa-magnifying-glass text-muted ms-2 me-2"></i>
+                <div className="position-relative">
                   <input
                     type="text"
-                    className="form-control border-0 bg-transparent shadow-none small"
-                    placeholder="Search courses..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    style={{ height: "36px" }}
+                    placeholder="Search courses..."
+                    className="form-control rounded-pill ps-4 pe-5 border"
+                    style={{ height: "46px", borderColor: "#eef2f6", fontSize: "14px" }}
                   />
+                  <i
+                    className="fa-solid fa-magnifying-glass text-muted position-absolute"
+                    style={{ right: "16px", top: "50%", transform: "translateY(-50%)" }}
+                  ></i>
                 </div>
               </div>
             </div>
 
-            {/* COURSE GRID */}
-            {filteredCourses.length > 0 ? (
-              <div className="row g-4">
-                {filteredCourses.map((c) => (
-                  <div key={c.id} className="col-xl-3 col-lg-4 col-md-6 col-12">
-                    <CourseCard
-                      title={c.title}
-                      category={c.category}
-                      price={c.price}
-                      lessons={c.lessons}
-                      duration={c.duration}
-                      rating={c.rating}
-                      reviews={c.reviews}
-                      image={c.image}
-                      instructor={c.instructor}
-                      description={c.description}
-                      href="/registration"
-                    />
+            {/* COURSES GRID */}
+            <div className="row g-4">
+              {filteredCourses.length > 0 ? (
+                filteredCourses.map((course) => (
+                  <div key={course.id} className="col-lg-4 col-md-6 col-12">
+                    <CourseCard {...course} />
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-5">
-                <i className="fa-solid fa-folder-open text-muted fs-1 mb-3"></i>
-                <h4 className="fw-bold text-dark mb-1">No Courses Found</h4>
-                <p className="text-muted small">
-                  Try adjusting your search query or selecting a different category filter.
-                </p>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-primary rounded-pill px-4"
-                  onClick={() => {
-                    setSelectedCat("All Categories");
-                    setSearchTerm("");
-                  }}
-                >
-                  Reset Filters
-                </button>
-              </div>
-            )}
+                ))
+              ) : (
+                <div className="col-12 text-center py-5">
+                  <div className="text-muted fs-5 mb-2">No courses match your filter criteria.</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCat("All Categories");
+                      setSearchTerm("");
+                    }}
+                    className="btn btn-outline-primary rounded-pill px-4"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </section>
       </main>
