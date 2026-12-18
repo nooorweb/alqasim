@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -124,12 +125,18 @@ const CATEGORIES = [
   "Expert",
 ];
 
-export default function CoursesPage() {
+function CoursesContent() {
+  const searchParams = useSearchParams();
+  const querySearch = searchParams.get("search") || "";
   const [courses, setCourses] = useState(FALLBACK_COURSES);
   const [loading, setLoading] = useState(true);
   const [isLive, setIsLive] = useState(false);
   const [selectedCat, setSelectedCat] = useState("All Categories");
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState(querySearch);
+
+  useEffect(() => {
+    setSearchTerm(querySearch);
+  }, [querySearch]);
 
   useEffect(() => {
     async function loadCourses() {
@@ -280,5 +287,13 @@ export default function CoursesPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export default function CoursesPage() {
+  return (
+    <Suspense fallback={<div className="text-center py-5" role="status">Loading courses...</div>}>
+      <CoursesContent />
+    </Suspense>
   );
 }

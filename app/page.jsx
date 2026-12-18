@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import styles from "./home.module.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Affiliations from "@/components/ui/Affiliations";
@@ -10,204 +12,61 @@ export default function HomePage() {
       <Header />
 
       <main>
-      {/* START HOME HERO */}
-      <section
-        id="home"
-        className="home_bg position-relative overflow-hidden"
-        style={{
-          backgroundImage: "url(/assets/images/banner/bg-scaled.jpg)",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          minHeight: "680px",
-          height: "auto",
-          display: "flex",
-          alignItems: "center",
-          padding: "70px 0 60px 0",
-        }}
-      >
+      <section id="home" className={styles.hero} aria-labelledby="hero-heading">
         <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6 col-12">
-              <div className="home_content" style={{ paddingTop: "0px" }}>
-                <span
-                  className="badge px-3 py-2 rounded-pill mb-3 fw-semibold"
-                  style={{
-                    backgroundColor: "rgba(44, 122, 255, 0.12)",
-                    color: "#2c7aff",
-                    fontSize: "13px",
-                  }}
-                >
-                  <i className="fa-solid fa-graduation-cap me-1"></i> Premier Academy in Bannu City
-                </span>
-                <h1
-                  style={{
-                    color: "#1a2d62",
-                    fontWeight: 700,
-                    fontSize: "44px",
-                    lineHeight: "1.25",
-                    marginBottom: "18px",
-                  }}
-                >
-                  Empower Your Future with <span style={{ color: "#2c7aff" }}>Practical Skills</span> &amp; Modern Education
+          <div className="row align-items-center gy-5 gx-lg-5">
+            <div className="col-lg-6">
+              <div className={styles.heroContent}>
+                <span className={styles.eyebrow}>Al Qasim Institute &middot; Bannu City</span>
+                <h1 id="hero-heading" className={styles.heroHeading}>
+                  Empower Your Future with <span>Practical Skills</span> &amp; Modern Education
                 </h1>
-                <p
-                  className="text-muted mb-4"
-                  style={{ fontSize: "16px", lineHeight: "1.7" }}
-                >
-                  Join Bannu's leading academy for Board-accredited IT diplomas, English language &amp; IELTS mastery, and certified vocational technical trades.
+                <p className={styles.heroDescription}>
+                  Build your next chapter with practical IT training, English language
+                  &amp; IELTS preparation, and professional technical courses, right here in Bannu.
                 </p>
-
-                <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
-                  <Link href="/courses" className="cta text-decoration-none">
-                    <span>Explore Courses</span>
-                    <svg width="13px" height="10px" viewBox="0 0 13 10">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </Link>
-                  <Link
-                    href="/verify"
-                    className="btn btn-outline-primary rounded-pill px-4"
-                    style={{ height: "46px", display: "inline-flex", alignItems: "center" }}
-                  >
-                    <i className="fa-solid fa-shield-halved me-2"></i> Verify Certificate
-                  </Link>
+                <div className={styles.actions}>
+                  <Link href="/courses" className={styles.primaryButton}>Explore Courses</Link>
+                  <Link href="/registration" className={styles.secondaryButton}>Apply Online</Link>
                 </div>
-
-                {/* SEARCH BAR */}
-                <div className="hero_search_box mt-4" style={{ maxWidth: "520px" }}>
-                  <form
-                    action="/courses"
-                    method="get"
-                    className="d-flex align-items-center p-1 rounded-pill bg-white shadow-sm border"
-                    style={{ borderColor: "#e2e8f0" }}
-                  >
-                    <i className="fa-solid fa-magnifying-glass text-muted ms-3 me-2"></i>
-                    <input
-                      type="text"
-                      name="search"
-                      aria-label="Search courses"
-                      className="form-control border-0 bg-transparent shadow-none"
-                      placeholder="Search courses (e.g. DIT, IELTS, Web Dev...)"
-                      style={{ height: "46px", fontSize: "14px" }}
-                    />
-                    <button
-                      type="submit"
-                      className="btn_one rounded-pill px-4 border-0 text-nowrap"
-                      style={{ height: "46px", position: "relative", top: 0, right: 0 }}
-                    >
-                      Search
-                    </button>
-                  </form>
+                <div className={styles.popular} aria-label="Popular courses">
+                  <span>Popular courses</span>
+                  <Link href="/courses?search=DIT">DIT Diploma</Link>
+                  <Link href="/courses?search=IELTS">IELTS &amp; English</Link>
+                  <Link href="/courses?search=Web">Web Development</Link>
+                  <Link href="/courses?search=Rigger">Rigger Training</Link>
                 </div>
-
-                {/* POPULAR TAGS */}
-                <div className="home_tag mt-3 d-flex flex-wrap align-items-center gap-2 small">
-                  <span className="fw-semibold text-dark">Popular:</span>
-                  <Link
-                    href="/courses?dept=it-cs"
-                    className="badge bg-white text-primary border rounded-pill px-3 py-2 text-decoration-none"
-                  >
-                    DIT Diploma
-                  </Link>
-                  <Link
-                    href="/courses?dept=languages"
-                    className="badge bg-white text-primary border rounded-pill px-3 py-2 text-decoration-none"
-                  >
-                    IELTS Mastery
-                  </Link>
-                  <Link
-                    href="/courses?dept=web-software"
-                    className="badge bg-white text-primary border rounded-pill px-3 py-2 text-decoration-none"
-                  >
-                    Web Development
-                  </Link>
-                  <Link
-                    href="/courses?dept=technical-vocational"
-                    className="badge bg-white text-primary border rounded-pill px-3 py-2 text-decoration-none"
-                  >
-                    Rigger Training
-                  </Link>
-                </div>
+                <Link href="/verify" className={styles.verifyLink}>
+                  <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+                  Already a graduate? Verify your certificate
+                </Link>
               </div>
             </div>
-
-            <div className="col-lg-6 col-12 d-none d-lg-block position-relative text-center">
-              <div className="position-relative d-inline-block">
-                <img
-                  src="/assets/images/all-img/home-image.png"
-                  className="img-fluid"
-                  alt="Student with laptop"
-                  style={{ maxHeight: "560px", objectFit: "contain" }}
+            <div className="col-lg-6">
+              <figure className={styles.heroPhoto}>
+                <Image
+                  src="/assets/images/campus/english-class.webp"
+                  alt="An Al Qasim instructor teaching English greetings and conversation to students in class"
+                  width={1280}
+                  height={960}
+                  sizes="(max-width: 991px) 100vw, 50vw"
+                  priority
                 />
-
-                {/* FLOATING BADGE 1: CERTIFIED STUDENTS */}
-                <div
-                  className="p-3 bg-white rounded-4 shadow-lg position-absolute d-flex align-items-center gap-3 border text-start"
-                  style={{
-                    bottom: "30px",
-                    left: "-20px",
-                    minWidth: "210px",
-                    borderColor: "#eef2f6",
-                    zIndex: 2,
-                  }}
-                >
-                  <div
-                    className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                    style={{
-                      width: "48px",
-                      height: "48px",
-                      backgroundColor: "rgba(25, 135, 84, 0.12)",
-                      color: "#198754",
-                      fontSize: "22px",
-                    }}
-                  >
-                    <i className="fa-solid fa-user-graduate"></i>
-                  </div>
+                <figcaption className={styles.photoCaption}>
                   <div>
-                    <h3 className="fs-5 fw-bold text-dark mb-0">7,500+</h3>
-                    <span className="text-muted small">Certified Students</span>
+                    <span>Inside our classrooms</span>
+                    <strong>Real learning. Practical confidence.</strong>
                   </div>
-                </div>
-
-                {/* FLOATING BADGE 2: ACCREDITED PROGRAMS */}
-                <div
-                  className="p-3 bg-white rounded-4 shadow-lg position-absolute d-flex align-items-center gap-3 border text-start"
-                  style={{
-                    top: "50px",
-                    right: "-15px",
-                    minWidth: "200px",
-                    borderColor: "#eef2f6",
-                    zIndex: 2,
-                  }}
-                >
-                  <div
-                    className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-                    style={{
-                      width: "48px",
-                      height: "48px",
-                      backgroundColor: "rgba(44, 122, 255, 0.12)",
-                      color: "#2c7aff",
-                      fontSize: "22px",
-                    }}
-                  >
-                    <i className="fa-solid fa-award"></i>
-                  </div>
-                  <div>
-                    <h3 className="fs-5 fw-bold text-dark mb-0">45+</h3>
-                    <span className="text-muted small">Accredited Programs</span>
-                  </div>
-                </div>
-              </div>
+                  <Link href="/gallery">View gallery</Link>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </section>
-      {/* END HOME HERO */}
 
       {/* START COUNTER */}
-      <section className="count_area counter_feature">
+      <section className={`count_area counter_feature ${styles.counters}`}>
         <div className="container">
           <div className="row">
             <div className="col-lg-3 col-sm-6 col-xs-12">
@@ -248,17 +107,22 @@ export default function HomePage() {
       {/* START ABOUT US HOME ONE */}
       <section className="ab_one section-padding">
         <div className="container">
-          <div className="row align-items-center">
+          <div className="row align-items-center gy-5 gx-lg-5">
             <div className="col-lg-6 col-sm-12 col-xs-12">
-              <div className="ab_img">
-                <img src="/assets/images/all-img/about1.png" className="img-fluid" alt="About Al Qasim Institute" />
-                <div className="wc_year">
-                  <h3><span>7k+</span> <br />Graduated Alumni</h3>
-                </div>
-              </div>
+              <figure className={styles.aboutPhoto}>
+                <Image
+                  src="/assets/images/campus/classroom-learning.webp"
+                  alt="An instructor leading a classroom discussion with Al Qasim students in the computer lab"
+                  width={1040}
+                  height={585}
+                  sizes="(max-width: 991px) 100vw, 50vw"
+                />
+                <figcaption>Guided by our teachers. Built around our students.</figcaption>
+              </figure>
             </div>
             <div className="col-lg-6 col-sm-12 col-xs-12">
               <div className="ab_content">
+                <span className={styles.eyebrow}>Learn today. Lead tomorrow.</span>
                 <h2>Empowering Minds with Practical Technical &amp; Language Mastery</h2>
                 <p>Al Qasim Institute Bannu is a trusted hub for English communication, professional IT education, safety certifications, and career empowerment. Join us today to build skills that shape your future.</p>
               </div>
@@ -292,7 +156,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-title text-center">
             <h4>Our Foundation</h4>
-            <h1>Built on Core Values That Shape Tomorrow's Leaders</h1>
+            <h2>Built on Core Values That Shape Tomorrow's Leaders</h2>
             <p>We are built on strong principles that guide educational excellence at Al Qasim Institute Bannu.</p>
           </div>
           <div className="row">
@@ -362,7 +226,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-title">
             <h4>Academic Departments</h4>
-            <h1>Explore Our Specialized Training Departments</h1>
+            <h2>Explore Our Specialized Training Departments</h2>
             <p>Career-focused disciplines equipping students with in-demand technical, linguistic, and vocational expertise.</p>
           </div>
           <div className="row">
@@ -443,7 +307,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-title">
             <h4>Institutional Advantages</h4>
-            <h1>Why Choose Al Qasim Institute Bannu?</h1>
+            <h2>Why Choose Al Qasim Institute Bannu?</h2>
             <p>Proven educational standards combining deep theoretical mastery with rigorous hands-on lab training.</p>
           </div>
           <div className="row">
@@ -516,7 +380,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-title">
             <h4>Featured Courses</h4>
-            <h1>Top-Rated Diplomas &amp; Certification Programs</h1>
+            <h2>Top-Rated Diplomas &amp; Certification Programs</h2>
             <p>Industry-aligned training verified by leading technical boards with job-ready practical syllabi.</p>
           </div>
           <div className="course-list row">
@@ -763,7 +627,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-title text-center">
             <h4>Student Testimonials</h4>
-            <h1>What Our Graduated Students Say</h1>
+            <h2>What Our Graduated Students Say</h2>
             <p>Real stories from alumni who built successful careers in software development, design, and language teaching.</p>
           </div>
           <div className="row g-4">
