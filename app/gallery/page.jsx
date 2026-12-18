@@ -41,19 +41,19 @@ const GALLERY_ITEMS = [
   },
   {
     id: 5,
-    title: "Student Coding Hackathon",
+    title: "Communication Skills Development Workshop",
     category: "events",
     tag: "Events",
-    image: "/assets/images/course/c5.png",
-    caption: "Annual web development and algorithmic problem solving competition.",
+    image: "/assets/images/leadership/ceo-workshop-speaking.jpg",
+    caption: "Our CEO speaking at a communication skills development workshop.",
   },
   {
     id: 6,
-    title: "Technical Rigging Workshop",
-    category: "labs",
-    tag: "Technical Workshop",
-    image: "/assets/images/course/c6.png",
-    caption: "Industrial safety equipment, crane sling rigging protocols, and load calculations training.",
+    title: "Workshop Award Presentation",
+    category: "events",
+    tag: "Community Engagement",
+    image: "/assets/images/leadership/ceo-workshop-award.jpg",
+    caption: "Our CEO at an award presentation during the communication skills workshop.",
   },
   {
     id: 7,
@@ -111,8 +111,8 @@ export default function GalleryPage() {
           <div className="container">
             <SectionTitle
               subtitle="Campus Moments"
-              title="A Visual Tour of Purdue"
-              highlight="Academy"
+              title="A Visual Tour of"
+              highlight="Al Qasim Institute"
               description="Explore life at our campus, state-of-the-art computer labs, student events, and graduation ceremonies."
             />
 

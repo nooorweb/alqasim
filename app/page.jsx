@@ -1,14 +1,15 @@
-"use client";
-
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Affiliations from "@/components/ui/Affiliations";
+import Leadership from "@/components/ui/Leadership";
 
 export default function HomePage() {
   return (
     <>
       <Header />
 
+      <main>
       {/* START HOME HERO */}
       <section
         id="home"
@@ -86,6 +87,7 @@ export default function HomePage() {
                     <input
                       type="text"
                       name="search"
+                      aria-label="Search courses"
                       className="form-control border-0 bg-transparent shadow-none"
                       placeholder="Search courses (e.g. DIT, IELTS, Web Dev...)"
                       style={{ height: "46px", fontSize: "14px" }}
@@ -241,6 +243,8 @@ export default function HomePage() {
       </section>
       {/* END COUNTER */}
 
+      <Affiliations />
+
       {/* START ABOUT US HOME ONE */}
       <section className="ab_one section-padding">
         <div className="container">
@@ -364,56 +368,56 @@ export default function HomePage() {
           <div className="row">
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_one">
-                <img src="/assets/images/icon/ct1.svg" alt="English Mastery" />
+                <i className="fa-solid fa-language category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">English Mastery &amp; IELTS</Link></h2>
                 <span>3 Programs</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_two">
-                <img src="/assets/images/icon/ct2.svg" alt="Diploma in IT" />
+                <i className="fa-solid fa-computer category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Diploma in IT (DIT)</Link></h2>
                 <span>1-Year Recognized</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_three">
-                <img src="/assets/images/icon/ct3.svg" alt="Web Development" />
+                <i className="fa-solid fa-code category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Web Development</Link></h2>
                 <span>Full-Stack Track</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_four">
-                <img src="/assets/images/icon/ct4.svg" alt="Graphic Design" />
+                <i className="fa-solid fa-palette category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Graphic Design &amp; Media</Link></h2>
                 <span>Creative Studio</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_five">
-                <img src="/assets/images/icon/ct5.svg" alt="Computer Basics" />
+                <i className="fa-solid fa-keyboard category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Computer Basics &amp; CIT</Link></h2>
                 <span>6-Month Fast Track</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_six">
-                <img src="/assets/images/icon/ct6.svg" alt="Cyber Security" />
+                <i className="fa-solid fa-network-wired category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Hardware &amp; Networks</Link></h2>
                 <span>Practical Lab</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_seven">
-                <img src="/assets/images/icon/ct6.svg" alt="Technical Trades" />
+                <i className="fa-solid fa-helmet-safety category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Safety &amp; Rigger Trades</Link></h2>
                 <span>Industrial Training</span>
               </div>
             </div>
             <div className="col-lg-3 col-sm-6 col-xs-12">
               <div className="single_tca sc_eight">
-                <img src="/assets/images/icon/ct6.svg" alt="Office Automation" />
+                <i className="fa-solid fa-file-lines category-icon" aria-hidden="true" />
                 <h2><Link href="/departments">Office Automation</Link></h2>
                 <span>QuickBooks &amp; Office</span>
               </div>
@@ -753,42 +757,7 @@ export default function HomePage() {
       </div>
       {/* END TOP COURSES */}
 
-      {/* START VIDEO */}
-      <section className="vid_area section-padding">
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6 col-sm-12 col-xs-12">
-              <div className="video-area">
-                <a href="https://www.youtube.com/watch?v=RXv_uIN6e-Y" target="_blank" rel="noreferrer" className="video-button">
-                  <i className="fa fa-play"></i>
-                </a>
-              </div>
-            </div>
-            <div className="col-lg-6 col-sm-12 col-xs-12">
-              <div className="cp_content">
-                <h4>Campus &amp; Practical Learning</h4>
-                <h2>One Institute, Limitless Career Horizons in Bannu</h2>
-                <p>From foundational IT literacy to advanced software engineering, graphic media, and English fluency, our integrated curricula prepare students for thriving domestic and international careers.</p>
-                <ul>
-                  <li><span className="ti-check"></span> 98% Placement &amp; Certification Success Rate</li>
-                  <li><span className="ti-check"></span> 100% Practical Hands-on Studio &amp; Lab Training</li>
-                  <li><span className="ti-check"></span> Experienced Instructors &amp; Recognized Diplomas</li>
-                </ul>
-              </div>
-              <div className="cp_btn">
-                <Link href="/courses" className="cta">
-                  <span>Explore Our Courses</span>
-                  <svg width="13px" height="10px" viewBox="0 0 13 10">
-                    <path d="M1,5 L11,5"></path>
-                    <polyline points="8 1 12 5 8 9"></polyline>
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* END VIDEO */}
+      <Leadership />
 
       {/* START TEAM */}
       <section className="team_member section-padding">
@@ -799,38 +768,10 @@ export default function HomePage() {
             <p>Dedicated instructors bringing real industry experience and academic passion to every classroom.</p>
           </div>
           <div className="row text-center">
-            <div className="col-lg-3 col-sm-6 col-xs-12">
-              <div className="our-team">
-                <div className="team-content">
-                  <h3 className="title">Engr. M. Qasim</h3>
-                  <span className="post">Director &amp; Senior Lead</span>
-                  <div className="sth_det2">
-                    <span className="ti-file"> <u>12 Courses</u></span>
-                    <span className="ti-user"> <u>2,800+ Students</u></span>
-                  </div>
-                </div>
-                <div className="team_img">
-                  <img src="/assets/images/team/1.jpg" alt="Engr. Muhammad Qasim" />
-                  <ul className="social">
-                    <li><a href="#" className="top_f_facebook"><i className="fa-brands fa-facebook"></i></a></li>
-                    <li><a href="#" className="top_f_twitter"><i className="fa-brands fa-x-twitter"></i></a></li>
-                    <li><a href="#" className="top_f_instagram"><i className="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#" className="top_f_linkedin"><i className="fa-brands fa-linkedin-in"></i></a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-sm-6 col-xs-12">
+            <div className="col-lg-4 col-sm-6 col-xs-12">
               <div className="our-team">
                 <div className="team_img">
                   <img src="/assets/images/team/2.jpg" alt="Sir Arsalan" />
-                  <ul className="social">
-                    <li><a href="#" className="top_f_facebook"><i className="fa-brands fa-facebook"></i></a></li>
-                    <li><a href="#" className="top_f_twitter"><i className="fa-brands fa-x-twitter"></i></a></li>
-                    <li><a href="#" className="top_f_instagram"><i className="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#" className="top_f_linkedin"><i className="fa-brands fa-linkedin-in"></i></a></li>
-                  </ul>
                 </div>
                 <div className="team-content">
                   <h3 className="title">Sir Arsalan</h3>
@@ -843,7 +784,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-3 col-sm-6 col-xs-12">
+            <div className="col-lg-4 col-sm-6 col-xs-12">
               <div className="our-team">
                 <div className="team-content">
                   <h3 className="title">Sir Ibrahim</h3>
@@ -855,26 +796,14 @@ export default function HomePage() {
                 </div>
                 <div className="team_img">
                   <img src="/assets/images/team/3.jpg" alt="Sir Ibrahim" />
-                  <ul className="social">
-                    <li><a href="#" className="top_f_facebook"><i className="fa-brands fa-facebook"></i></a></li>
-                    <li><a href="#" className="top_f_twitter"><i className="fa-brands fa-x-twitter"></i></a></li>
-                    <li><a href="#" className="top_f_instagram"><i className="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#" className="top_f_linkedin"><i className="fa-brands fa-linkedin-in"></i></a></li>
-                  </ul>
                 </div>
               </div>
             </div>
 
-            <div className="col-lg-3 col-sm-6 col-xs-12">
+            <div className="col-lg-4 col-sm-6 col-xs-12">
               <div className="our-team">
                 <div className="team_img">
                   <img src="/assets/images/team/4.jpg" alt="Sir Farhan" />
-                  <ul className="social">
-                    <li><a href="#" className="top_f_facebook"><i className="fa-brands fa-facebook"></i></a></li>
-                    <li><a href="#" className="top_f_twitter"><i className="fa-brands fa-x-twitter"></i></a></li>
-                    <li><a href="#" className="top_f_instagram"><i className="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#" className="top_f_linkedin"><i className="fa-brands fa-linkedin-in"></i></a></li>
-                  </ul>
                 </div>
                 <div className="team-content">
                   <h3 className="title">Sir Farhan</h3>
@@ -970,76 +899,6 @@ export default function HomePage() {
       </section>
       {/* END TESTIMONIALS */}
 
-      {/* START BLOG */}
-      <section id="blog" className="blog_area section-padding">
-        <div className="container">
-          <div className="section-title text-center">
-            <h4>Campus News &amp; Insights</h4>
-            <h1>Latest Announcements &amp; Academic Updates</h1>
-            <p>Stay updated with semester schedules, new diploma admissions, and student achievements at Al Qasim Institute.</p>
-          </div>
-          <div className="row">
-            <div className="col-lg-4 col-sm-4 col-xs-12">
-              <div className="single_blog">
-                <img src="/assets/images/blog/1.jpg" className="img-fluid" alt="New Admissions Open" />
-                <div className="img_info">
-                  <span>Admissions | <a href="/registration">Academic Notice</a></span>
-                </div>
-                <div className="content_box">
-                  <h2><Link href="/registration">New DIT &amp; English Proficiency Batches Open for 2026</Link></h2>
-                  <Link href="/registration" className="cta">
-                    <span>Read Details</span>
-                    <svg width="13px" height="10px" viewBox="0 0 13 10">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-sm-4 col-xs-12">
-              <div className="single_blog">
-                <img src="/assets/images/blog/2.jpg" className="img-fluid" alt="Annual Tech Expo" />
-                <div className="img_info">
-                  <span>Exhibition | <a href="/gallery">Campus Events</a></span>
-                </div>
-                <div className="content_box">
-                  <h2><Link href="/gallery">Annual Tech Expo &amp; Student Software Project Showcase</Link></h2>
-                  <Link href="/gallery" className="cta">
-                    <span>Read Details</span>
-                    <svg width="13px" height="10px" viewBox="0 0 13 10">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-sm-4 col-xs-12">
-              <div className="single_blog">
-                <img src="/assets/images/blog/3.jpg" className="img-fluid" alt="Freelance Career Guide" />
-                <div className="img_info">
-                  <span>Career | <a href="/courses">Guide &amp; Tips</a></span>
-                </div>
-                <div className="content_box">
-                  <h2><Link href="/courses">Building a High-Income Tech Career from Khyber Pakhtunkhwa</Link></h2>
-                  <Link href="/courses" className="cta">
-                    <span>Read Details</span>
-                    <svg width="13px" height="10px" viewBox="0 0 13 10">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* END BLOG */}
-
       {/* START INSTRUCTOR+FREE COURSE */}
       <section className="insfreecourse section-padding">
         <div className="container">
@@ -1088,24 +947,7 @@ export default function HomePage() {
       </section>
       {/* END INSTRUCTOR+FREE COURSE */}
 
-      {/* START NEWSLETTER */}
-      <section className="newsletter_area section-padding">
-        <div className="container">
-          <div className="row text-center justify-content-center">
-            <div className="col-lg-6 col-sm-12 col-xs-12">
-              <div className="subs_form">
-                <h3>Subscribe to our newsletter, we respect your privacy.</h3>
-                <p>Stay informed about new admissions, batch schedules, workshops, and career opportunities.</p>
-                <form action="#" className="home_subs" onSubmit={(e) => e.preventDefault()}>
-                  <input type="email" className="subscribe__input" placeholder="Enter your Email Address" />
-                  <button type="submit" className="subscribe__btn">Subscribe</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* END NEWSLETTER */}
+      </main>
 
       {/* FOOTER */}
       <Footer />

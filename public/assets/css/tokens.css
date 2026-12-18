@@ -113,6 +113,19 @@
    ========================================================================== */
 
 .theme-primary-text { color: var(--theme-primary) !important; }
+
+.single_tca .category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  border-radius: var(--theme-radius-lg);
+  background: var(--theme-bg-soft-blue);
+  color: var(--theme-primary);
+  font-size: 28px;
+}
 .theme-heading-text { color: var(--theme-heading) !important; }
 .theme-accent-text { color: var(--theme-accent) !important; }
 .theme-muted-text { color: var(--theme-body-muted) !important; }

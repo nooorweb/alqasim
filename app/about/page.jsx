@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import PageBanner from "@/components/layout/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import FeatureCard from "@/components/ui/FeatureCard";
+import Leadership from "@/components/ui/Leadership";
 
 export default function AboutPage() {
   return (
@@ -18,7 +19,7 @@ export default function AboutPage() {
         {/* ABOUT INTRODUCTION (.ab_one style) */}
         <section className="ab_one section-padding bg-white">
           <div className="container">
-            <div className="row align-items-center g-5">
+            <div className="row align-items-center gy-4 gx-4 gx-lg-5">
               <div className="col-lg-6 col-12">
                 <div className="position-relative">
                   <img
@@ -81,6 +82,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <Leadership />
 
         {/* OUR FOUNDATION: VISION, MISSION, VALUES */}
         <section className="section-padding bg-white border-top">

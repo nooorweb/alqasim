@@ -20,32 +20,22 @@ export default function Header() {
       <section className="logo-contact">
         <div className="container">
           <div className="row align-items-center">
-            <div className="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+            <div className="col-lg-4 col-md-4 col-sm-6 col-xs-12">
               <div className="single-top-contact">
                 <i className="ti-mobile"></i>
                 <h4><a href="tel:+4857548854826">+ 485 7548 8546</a></h4>
               </div>
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+            <div className="col-lg-4 col-md-4 col-sm-6 col-xs-12">
               <div className="single-top-contact">
                 <i className="ti-email"></i>
                 <h4><a href="mailto:info@alqasim.edu.pk">info@alqasim.edu.pk</a></h4>
               </div>
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+            <div className="col-lg-4 col-md-4 col-sm-6 col-xs-12">
               <div className="single-top-contact">
                 <i className="ti-location-pin"></i>
                 <h4>Hinjal Gate Bannu City</h4>
-              </div>
-            </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-xs-12">
-              <div className="top_social_profile">
-                <ul>
-                  <li><a href="#" aria-label="Facebook" className="top_f_facebook"><i className="fa-brands fa-facebook"></i></a></li>
-                  <li><a href="#" aria-label="Twitter" className="top_f_twitter"><i className="fa-brands fa-x-twitter"></i></a></li>
-                  <li><a href="#" aria-label="Instagram" className="top_f_instagram"><i className="fa-brands fa-instagram"></i></a></li>
-                  <li><a href="#" aria-label="LinkedIn" className="top_f_linkedin"><i className="fa-brands fa-linkedin-in"></i></a></li>
-                </ul>
               </div>
             </div>
           </div>
@@ -134,6 +124,8 @@ export default function Header() {
                 className="btn btn-outline-primary d-xl-none"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle navigation"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 <i className={`fa-solid ${mobileMenuOpen ? "fa-xmark" : "fa-bars"}`}></i>
               </button>
@@ -142,7 +134,7 @@ export default function Header() {
 
           {/* MOBILE MENU DROPDOWN */}
           {mobileMenuOpen && (
-            <div className="d-xl-none py-3 border-top mt-2 bg-white rounded shadow-sm px-3">
+            <div id="mobile-navigation" className="d-xl-none py-3 border-top mt-2 bg-white rounded shadow-sm px-3">
               <ul className="list-unstyled mb-0">
                 <li className="py-2 border-bottom">
                   <Link

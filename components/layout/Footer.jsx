@@ -26,14 +26,6 @@ export default function Footer() {
                 Dedicated to providing modern, industry-standard IT training, professional language skills, and career empowerment for ambitious students.
               </p>
             </div>
-            <div className="foot_social">
-              <ul>
-                <li><a href="#" aria-label="Facebook" className="top_f_facebook"><i className="fa-brands fa-facebook"></i></a></li>
-                <li><a href="#" aria-label="Twitter" className="top_f_twitter"><i className="fa-brands fa-x-twitter"></i></a></li>
-                <li><a href="#" aria-label="Instagram" className="top_f_instagram"><i className="fa-brands fa-instagram"></i></a></li>
-                <li><a href="#" aria-label="LinkedIn" className="top_f_linkedin"><i className="fa-brands fa-linkedin-in"></i></a></li>
-              </ul>
-            </div>
           </div>
 
           <div className="col-lg-2 col-sm-6 col-xs-12">
@@ -105,9 +97,7 @@ export default function Footer() {
           <div className="col-lg-6 col-sm-6 col-xs-12">
             <div className="footer_menu">
               <ul>
-                <li><a href="#">Terms of Use</a></li>
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Support</a></li>
+                <li><Link href="/contact">Admissions Support</Link></li>
               </ul>
             </div>
           </div>
