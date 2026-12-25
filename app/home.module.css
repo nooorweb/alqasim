@@ -114,6 +114,11 @@
   text-decoration: underline;
 }
 
+.aboutPhotos {
+  display: grid;
+  gap: 24px;
+}
+
 .heroPhoto,
 .aboutPhoto {
   overflow: hidden;

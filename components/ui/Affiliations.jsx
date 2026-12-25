@@ -1,7 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
+import Carousel from "./Carousel";
 import styles from "./Affiliations.module.css";
 
 const affiliations = [
@@ -14,8 +12,6 @@ const affiliations = [
 ];
 
 export default function Affiliations() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section className={styles.section} aria-labelledby="affiliations-title">
       <div className="container">
@@ -24,36 +20,20 @@ export default function Affiliations() {
             <p className={styles.eyebrow}>Our Affiliations</p>
             <h2 id="affiliations-title">We are affiliated with</h2>
           </div>
-          <button
-            type="button"
-            className={styles.control}
-            aria-label={paused ? "Resume affiliation carousel" : "Pause affiliation carousel"}
-            aria-pressed={paused}
-            onClick={() => setPaused(!paused)}
-          >
-            <i className={`fa-solid ${paused ? "fa-play" : "fa-pause"}`} aria-hidden="true" />
-            <span>{paused ? "Resume" : "Pause"}</span>
-          </button>
         </div>
-        <div className={styles.viewport} role="region" aria-label="Affiliation logos" tabIndex={0}>
-          <div className={styles.track} style={{ animationPlayState: paused ? "paused" : undefined }}>
-            {[0, 1].map((copy) => (
-              <ul className={styles.group} key={copy} aria-label={copy === 0 ? "Affiliated organizations" : undefined} aria-hidden={copy === 1 ? true : undefined}>
-                {affiliations.map(({ image, name }) => (
-                  <li className={styles.card} key={image}>
-                    <Image
-                      src={`/assets/images/affiliations/${image}.jpg`}
-                      alt={copy === 0 ? name : ""}
-                      width={160}
-                      height={120}
-                      className={styles.logo}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <Carousel id="affiliations-carousel" label="Affiliation logos" variant="logos">
+          {affiliations.map(({ image, name }) => (
+            <div className={styles.card} key={image}>
+              <Image
+                src={`/assets/images/affiliations/${image}.jpg`}
+                alt={name}
+                width={160}
+                height={120}
+                className={styles.logo}
+              />
+            </div>
+          ))}
+        </Carousel>
       </div>
     </section>
   );

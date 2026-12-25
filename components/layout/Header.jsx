@@ -86,11 +86,6 @@ export default function Header() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/departments" className={isActive("/departments") ? "active" : ""}>
-                      Departments
-                    </Link>
-                  </li>
-                  <li>
                     <Link href="/gallery" className={isActive("/gallery") ? "active" : ""}>
                       Gallery
                     </Link>
@@ -156,15 +151,6 @@ export default function Header() {
                     className={isActive("/courses") ? "fw-bold text-primary" : "text-dark"}
                   >
                     Courses
-                  </Link>
-                </li>
-                <li className="py-2 border-bottom">
-                  <Link
-                    href="/departments"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={isActive("/departments") ? "fw-bold text-primary" : "text-dark"}
-                  >
-                    Departments
                   </Link>
                 </li>
                 <li className="py-2 border-bottom">

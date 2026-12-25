@@ -32,12 +32,12 @@ export default function Footer() {
             <div className="single_footer">
               <h4>Programs</h4>
               <ul>
-                <li><Link href="/departments">English Mastery</Link></li>
-                <li><Link href="/departments">Diploma in IT (DIT)</Link></li>
-                <li><Link href="/departments">Web Development</Link></li>
-                <li><Link href="/departments">Graphic Designing</Link></li>
-                <li><Link href="/departments">Rigger Training</Link></li>
-                <li><Link href="/departments">Computer Basics</Link></li>
+                <li><Link href="/courses">English Mastery</Link></li>
+                <li><Link href="/courses">Diploma in IT (DIT)</Link></li>
+                <li><Link href="/courses">Web Development</Link></li>
+                <li><Link href="/courses">Graphic Designing</Link></li>
+                <li><Link href="/courses">Rigger Training</Link></li>
+                <li><Link href="/courses">Computer Basics</Link></li>
               </ul>
             </div>
           </div>
@@ -49,7 +49,6 @@ export default function Footer() {
                 <li><Link href="/about">About Academy</Link></li>
                 <li><Link href="/registration">Registration</Link></li>
                 <li><Link href="/courses">All Courses</Link></li>
-                <li><Link href="/departments">Departments</Link></li>
                 <li><Link href="/gallery">Gallery</Link></li>
                 <li><Link href="/verify">Verify Certificate</Link></li>
                 <li><Link href="/contact">Contact Us</Link></li>

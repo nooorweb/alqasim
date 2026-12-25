@@ -1,0 +1,127 @@
+.carousel {
+  min-width: 0;
+  --swiper-wrapper-transition-timing-function: linear;
+}
+
+.slider {
+  padding: 14px 2px 28px;
+}
+
+.slider :global(.swiper-wrapper) {
+  align-items: stretch;
+  height: auto;
+}
+
+.slider .slide {
+  display: flex;
+  height: auto;
+  margin-right: 16px;
+}
+
+.slide > div {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.slide :global(.single_tp),
+.slide :global(.course-item) {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+}
+
+.slide :global(.course-inner) {
+  width: 100%;
+}
+
+.slide :global(.course-img img) {
+  height: auto;
+  aspect-ratio: 370 / 248;
+}
+
+.slide :global(.course-hover) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.slide :global(.chover_content) {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  padding: 24px;
+  transform: none;
+  display: block;
+}
+
+.slide a:focus-visible,
+.controls button:focus-visible {
+  outline: 3px solid var(--theme-primary);
+  outline-offset: 3px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--theme-radius-pill);
+  background: white;
+  color: var(--theme-heading);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.controls button:hover:not(:disabled) {
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+.controls button:disabled {
+  color: var(--theme-body);
+}
+
+/* Reserve responsive slide widths before Swiper initializes during hydration. */
+.cards .slide {
+  width: 100%;
+}
+
+.logos .slide {
+  width: calc((100% - 16px) / 2);
+}
+
+@media (min-width: 576px) {
+  .slider .slide { margin-right: 24px; }
+  .cards .slide { width: calc((100% - 24px) / 2); }
+  .logos .slide { width: calc((100% - 48px) / 3); }
+}
+
+@media (min-width: 992px) {
+  .cards .slide { width: calc((100% - 48px) / 3); }
+  .logos .slide { width: calc((100% - 72px) / 4); }
+}
+
+@media (min-width: 1200px) {
+  .logos .slide { width: calc((100% - 96px) / 5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel *,
+  .carousel *::before,
+  .carousel *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
