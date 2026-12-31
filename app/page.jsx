@@ -106,9 +106,9 @@ export default function HomePage() {
       <Affiliations />
 
       {/* START ABOUT US HOME ONE */}
-      <section className="ab_one section-padding">
+      <section className={`ab_one section-padding ${styles.aboutSection}`}>
         <div className="container">
-          <div className="row align-items-center gy-5 gx-lg-5">
+          <div className="row align-items-stretch gy-5 gx-lg-5">
             <div className="col-lg-6 col-sm-12 col-xs-12">
               <div className={styles.aboutPhotos}>
                 <figure className={styles.aboutPhoto}>
@@ -116,7 +116,7 @@ export default function HomePage() {
                     src="/assets/images/campus/classroom-learning.webp"
                     alt="An instructor leading a classroom discussion with Al Qasim students in the computer lab"
                     width={1040}
-                    height={585}
+                    height={650}
                     sizes="(max-width: 991px) 100vw, 50vw"
                   />
                   <figcaption>Guided by our teachers. Built around our students.</figcaption>
@@ -125,15 +125,15 @@ export default function HomePage() {
                   <Image
                     src="/assets/images/campus/english-class.webp"
                     alt="An Al Qasim instructor teaching English greetings and conversation to students in class"
-                    width={1280}
-                    height={960}
+                    width={1040}
+                    height={650}
                     sizes="(max-width: 991px) 100vw, 50vw"
                   />
                   <figcaption>Building confidence through practical English lessons.</figcaption>
                 </figure>
               </div>
             </div>
-            <div className="col-lg-6 col-sm-12 col-xs-12">
+            <div className={`col-lg-6 col-sm-12 col-xs-12 ${styles.aboutCopy}`}>
               <div className="ab_content">
                 <span className={styles.eyebrow}>Learn today. Lead tomorrow.</span>
                 <h2>Empowering Minds with Practical Technical &amp; Language Mastery</h2>

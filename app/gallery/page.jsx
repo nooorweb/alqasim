@@ -9,39 +9,39 @@ import SectionTitle from "@/components/ui/SectionTitle";
 const GALLERY_ITEMS = [
   {
     id: 1,
-    title: "High-Tech Computing Lab",
+    title: "Computer Lab Classroom",
     category: "labs",
     tag: "Computing Lab",
-    image: "/assets/images/course/c1.png",
-    caption: "Equipped with high-performance workstations for software development and IT diplomas.",
+    image: "/assets/images/campus/classroom-learning.webp",
+    caption: "An instructor leading a packed computer lab session with Al Qasim students.",
   },
   {
     id: 2,
-    title: "Annual Convocation Ceremony",
-    category: "convocation",
-    tag: "Convocation",
-    image: "/assets/images/course/c2.png",
-    caption: "Graduates receiving their accredited diplomas and merit medals at the convocation hall.",
+    title: "Classroom Instruction",
+    category: "labs",
+    tag: "Classroom",
+    image: "/assets/images/campus/classroom-session.jpg",
+    caption: "Students following a live lesson in the institute classroom.",
   },
   {
     id: 3,
-    title: "Language Fluency & Audio Studio",
+    title: "English Language Class",
     category: "labs",
-    tag: "Language Lab",
-    image: "/assets/images/course/c3.png",
-    caption: "Audio-visual speech lab for English fluency drills, IELTS listening, and phonetics training.",
+    tag: "Language Class",
+    image: "/assets/images/campus/english-class.webp",
+    caption: "An Al Qasim instructor teaching English greetings and conversation.",
   },
   {
     id: 4,
-    title: "Bannu Main Campus Courtyard",
+    title: "CEO Office",
     category: "campus",
     tag: "Campus",
-    image: "/assets/images/course/c4.png",
-    caption: "Central student courtyard and reception at Hinjal Gate campus.",
+    image: "/assets/images/leadership/ceo-office.jpg",
+    caption: "Al Qasim Institute's CEO at his office desk.",
   },
   {
     id: 5,
-    title: "Communication Skills Development Workshop",
+    title: "Communication Skills Workshop",
     category: "events",
     tag: "Events",
     image: "/assets/images/leadership/ceo-workshop-speaking.jpg",
@@ -55,37 +55,12 @@ const GALLERY_ITEMS = [
     image: "/assets/images/leadership/ceo-workshop-award.jpg",
     caption: "Our CEO at an award presentation during the communication skills workshop.",
   },
-  {
-    id: 7,
-    title: "Alumni Meet & Career Networking",
-    category: "events",
-    tag: "Events",
-    image: "/assets/images/course/c7.png",
-    caption: "Alumni gathering where industry leaders mentor fresh diploma holders.",
-  },
-  {
-    id: 8,
-    title: "Central Reference Library",
-    category: "campus",
-    tag: "Campus",
-    image: "/assets/images/course/c8.png",
-    caption: "Extensive repository of technical computing journals, grammar manuals, and study quiet zones.",
-  },
-  {
-    id: 9,
-    title: "Medal Distribution for High Achievers",
-    category: "convocation",
-    tag: "Convocation",
-    image: "/assets/images/course/c9.png",
-    caption: "Recognition ceremony celebrating students scoring distinction grades in DIT board exams.",
-  },
 ];
 
 const CATEGORIES = [
   { key: "all", label: "All Photos" },
   { key: "campus", label: "Campus" },
-  { key: "labs", label: "Labs & Workshops" },
-  { key: "convocation", label: "Convocation" },
+  { key: "labs", label: "Labs & Classrooms" },
   { key: "events", label: "Events & Seminars" },
 ];
 
@@ -113,10 +88,9 @@ export default function GalleryPage() {
               subtitle="Campus Moments"
               title="A Visual Tour of"
               highlight="Al Qasim Institute"
-              description="Explore life at our campus, state-of-the-art computer labs, student events, and graduation ceremonies."
+              description="Real photos from our classrooms, computer lab, leadership, and community workshops."
             />
 
-            {/* PILL FILTER BUTTONS WITH #ebecff ACTIVE TINT */}
             <div className="d-flex flex-wrap justify-content-center gap-2 mb-5">
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.key;
@@ -141,7 +115,6 @@ export default function GalleryPage() {
               })}
             </div>
 
-            {/* 3-COLUMN MASONRY / GRID (.course-img zoom-on-hover) */}
             <div className="row g-4">
               {filteredItems.map((item) => (
                 <div key={item.id} className="col-lg-4 col-md-6 col-12">
@@ -198,7 +171,6 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        {/* LIGHTBOX MODAL */}
         {selectedImage && (
           <div
             className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
@@ -220,12 +192,12 @@ export default function GalleryPage() {
                 onClick={() => setSelectedImage(null)}
               ></button>
 
-              <div style={{ maxHeight: "500px", overflow: "hidden" }}>
+              <div style={{ maxHeight: "500px", overflow: "hidden", backgroundColor: "#111" }}>
                 <img
                   src={selectedImage.image}
                   alt={selectedImage.title}
-                  className="w-100 h-100"
-                  style={{ objectFit: "cover" }}
+                  className="w-100"
+                  style={{ maxHeight: "500px", objectFit: "contain" }}
                 />
               </div>
 

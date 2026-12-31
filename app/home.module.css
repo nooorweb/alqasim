@@ -114,9 +114,63 @@
   text-decoration: underline;
 }
 
+.aboutSection :global(.ab_content) {
+  margin-bottom: 24px;
+}
+
+.aboutSection :global(.ab_content) h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.aboutSection :global(.ab_content) p {
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.aboutSection :global(.abmv) {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 16px;
+  margin-bottom: 18px;
+}
+
+.aboutSection :global(.abmv) i {
+  float: none;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  line-height: 56px;
+  font-size: 22px;
+  grid-row: span 2;
+}
+
+.aboutSection :global(.abmv) h4,
+.aboutSection :global(.abmv) p {
+  width: auto;
+  margin: 0;
+}
+
+.aboutSection :global(.abmv) h4 {
+  align-self: end;
+}
+
+.aboutSection :global(.cta_two) {
+  margin-top: 12px;
+}
+
 .aboutPhotos {
   display: grid;
-  gap: 24px;
+  gap: 20px;
+  height: 100%;
 }
 
 .heroPhoto,
@@ -134,6 +188,11 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.aboutPhoto img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
 .photoCaption {
